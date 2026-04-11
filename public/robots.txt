@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Allow: /pricing
+Allow: /about
+Allow: /faq
+Allow: /contact
+Allow: /terms
+Allow: /privacy
+Allow: /risk
+Allow: /cookies
+Allow: /refunds
+Disallow: /dashboard
+Disallow: /sign-in
+Disallow: /sign-up
+Disallow: /sign-out
+Disallow: /_api/
+
+# Sitemap
+Sitemap: https://zenithcryptoai.in/sitemap.xml

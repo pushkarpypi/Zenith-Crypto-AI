@@ -1,0 +1,8 @@
+export { AboutUs } from './AboutUs'
+export { ContactUs } from './ContactUs'
+export { CookiePolicy } from './CookiePolicy'
+export { PrivacyPolicy } from './PrivacyPolicy'
+export { RefundPolicy } from './RefundPolicy'
+export { RiskDisclosure } from './RiskDisclosure'
+export { TermsOfService } from './TermsOfService'
+export { FAQ } from './FAQ'

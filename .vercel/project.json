@@ -1,0 +1,16 @@
+{
+  "projectId": "prj_veiDQyYiBKA6hau4K1A0amZIPPUe",
+  "orgId": "team_WbBC4lGDQP5SzHTfURo2Uf9p",
+  "projectName": "project-mo9pc",
+  "settings": {
+    "createdAt": 1775896576435,
+    "framework": null,
+    "devCommand": null,
+    "installCommand": null,
+    "buildCommand": null,
+    "outputDirectory": null,
+    "rootDirectory": null,
+    "directoryListing": false,
+    "nodeVersion": "24.x"
+  }
+}
