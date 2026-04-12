@@ -28,7 +28,7 @@ export const createCheckoutFn = createServerFn({ method: 'POST' })
     const { currentUser } = await authMiddleware()
     if (!currentUser) throw new Error('Unauthorized')
 
-    const apiKey = process.env.REVENUECAT_API_KEY
+    const apiKey = process.env.REVENUECAT_SECRET_KEY
     if (!apiKey) throw new Error('RevenueCat API key not configured')
 
     const appUserId = `zenith_${currentUser.$id}`
@@ -88,7 +88,7 @@ export const verifyAndSyncSubscriptionFn = createServerFn({ method: 'POST' })
     const { currentUser } = await authMiddleware()
     if (!currentUser) throw new Error('Unauthorized')
 
-    const apiKey = process.env.REVENUECAT_API_KEY
+    const apiKey = process.env.REVENUECAT_SECRET_KEY
     if (!apiKey) throw new Error('RevenueCat API key not configured')
 
     const appUserId = `zenith_${currentUser.$id}`

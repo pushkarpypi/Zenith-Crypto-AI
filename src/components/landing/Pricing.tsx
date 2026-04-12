@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import {
   Check,
@@ -9,19 +8,14 @@ import {
   Sparkles,
   Star,
   Infinity as InfinityIcon,
-  Loader2,
   ExternalLink,
   Lock,
   Globe,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useNavigate } from '@tanstack/react-router'
-import { useQuery } from '@tanstack/react-query'
-import {
-  getSubscriptionStatusFn,
-  createCheckoutFn,
-} from '@/server/functions/revenuecat'
-import { toast } from 'sonner'
+import { useSubscription } from '@/hooks/use-subscription'
+import { usePaywall } from '@/hooks/use-paywall'
 
 const plans = [
   {
@@ -136,8 +130,6 @@ const plans = [
   },
 ]
 
-// type PlanId = 'free' | 'adfree' | 'premium'
-
 function PlanButton({
   plan,
   currentTier,
@@ -147,11 +139,10 @@ function PlanButton({
   currentTier: string | null
   isSignedIn: boolean
 }) {
-  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
+  const { openPaywall } = usePaywall()
 
-  const owned = currentTier === plan.id
-  const isUpgrade = currentTier === 'adfree' && plan.id === 'premium'
+  const owned = currentTier === plan.id || currentTier === 'premium'
 
   const handlePurchase = async () => {
     if (!isSignedIn) {
@@ -162,40 +153,23 @@ function PlanButton({
       await navigate({ to: '/dashboard' })
       return
     }
-    setLoading(true)
-    try {
-      const result = await createCheckoutFn({
-        data: { tier: plan.id as 'adfree' | 'premium' },
-      })
-      if (result.alreadyOwned) {
-        toast.info('You already own this plan! Redirecting to dashboard...')
-        await navigate({ to: '/dashboard' })
-        return
-      }
-      window.open(result.checkoutUrl, '_blank', 'noopener,noreferrer')
-      toast.success(
-        'Checkout opened in new tab. Return here after payment to activate.',
-        { duration: 8000 },
-      )
-    } catch (err) {
-      toast.error(
-        err instanceof Error ? err.message : 'Failed to start checkout',
-      )
-    } finally {
-      setLoading(false)
-    }
+
+    // Trigger the high-conversion global Paywall Modal
+    openPaywall('landing_pricing')
   }
 
-  if (owned) {
+  if (owned && plan.id !== 'free') {
     return (
-      <Button
-        className="w-full py-6 text-sm mb-8 bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 cursor-default"
-        size="lg"
-        disabled
-      >
-        <Check className="w-4 h-4 mr-2" />
-        Current Plan
-      </Button>
+      <div className="flex flex-col gap-2">
+        <Button
+          className="w-full py-6 text-sm bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 cursor-default"
+          size="lg"
+          disabled
+        >
+          <Check className="w-4 h-4 mr-2" />
+          Current Plan
+        </Button>
+      </div>
     )
   }
 
@@ -204,19 +178,10 @@ function PlanButton({
       className={`w-full py-6 text-sm mb-8 ${plan.buttonClass}`}
       size="lg"
       onClick={() => void handlePurchase()}
-      disabled={loading}
     >
-      {loading ? (
-        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-      ) : plan.id !== 'free' ? (
-        <Lock className="w-4 h-4 mr-2" />
-      ) : null}
-      {loading
-        ? 'Opening checkout...'
-        : isUpgrade
-          ? `Upgrade — ${plan.price}`
-          : plan.buttonText}
-      {plan.id !== 'free' && !loading && (
+      {plan.id !== 'free' && <Lock className="w-4 h-4 mr-2" />}
+      {plan.buttonText}
+      {plan.id !== 'free' && (
         <ExternalLink className="w-3 h-3 ml-2 opacity-60" />
       )}
     </Button>
@@ -224,11 +189,7 @@ function PlanButton({
 }
 
 export function Pricing() {
-  const { data: subData } = useQuery({
-    queryKey: ['subscription-status'],
-    queryFn: () => getSubscriptionStatusFn(),
-    retry: false,
-  })
+  const { data: subData } = useSubscription()
 
   const currentTier = subData?.tier ?? null
   const isSignedIn = subData !== undefined
@@ -265,7 +226,6 @@ export function Pricing() {
             and keep it for life.
           </p>
 
-          {/* Asset classes premium teaser */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
             {[
               '🪙 Crypto',

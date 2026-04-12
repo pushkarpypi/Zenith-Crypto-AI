@@ -195,7 +195,22 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
   shellComponent: RootDocument,
 })
 
+import { useEffect } from 'react'
+import { initRevenueCat } from '@/lib/revenuecat'
+import { useRouterState } from '@tanstack/react-router'
+
+import { ProPaywall } from '@/components/shared/ProPaywall'
+
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const routerState = useRouterState()
+  // @ts-ignore - currentUser is attached by the loader
+  const currentUser = routerState.context?.currentUser
+
+  useEffect(() => {
+    // Initialize RC with the user ID if logged in
+    initRevenueCat(currentUser?.$id)
+  }, [currentUser?.$id])
+
   return (
     <html lang="en" className="dark">
       <head>
@@ -209,6 +224,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           disableTransitionOnChange
         >
           {children}
+          <ProPaywall />
           <Toaster />
           <Analytics />
         </ThemeProvider>

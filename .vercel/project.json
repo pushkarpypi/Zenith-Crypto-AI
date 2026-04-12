@@ -1,1 +1,16 @@
-{"projectId":"prj_VsZRdvQIyz9LaJ0GyBUKOeSXUPQu","orgId":"team_WbBC4lGDQP5SzHTfURo2Uf9p","projectName":"zenith-crypto-ai-prod"}
+{
+  "projectId": "prj_VsZRdvQIyz9LaJ0GyBUKOeSXUPQu",
+  "orgId": "team_WbBC4lGDQP5SzHTfURo2Uf9p",
+  "projectName": "zenith-crypto-ai-prod",
+  "settings": {
+    "createdAt": 1775969307517,
+    "framework": "tanstack-start",
+    "devCommand": null,
+    "installCommand": null,
+    "buildCommand": null,
+    "outputDirectory": null,
+    "rootDirectory": null,
+    "directoryListing": false,
+    "nodeVersion": "24.x"
+  }
+}

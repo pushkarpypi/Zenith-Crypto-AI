@@ -27,6 +27,12 @@ const config = defineConfig({
     allowedHosts: true,
     hmr: true,
   },
+  ssr: {
+    noExternal: ['zustand', 'motion', 'lucide-react'],
+  },
+  build: {
+    target: 'esnext',
+  },
 })
 
 export default config

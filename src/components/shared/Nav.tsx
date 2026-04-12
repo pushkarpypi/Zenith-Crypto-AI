@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from '@tanstack/react-router'
 import { motion, AnimatePresence } from 'motion/react'
-import { Menu, X, Bell, HelpCircle, Info, Mail, Tag, Shield } from 'lucide-react'
+import { Menu, X, Bell, HelpCircle, Info, Mail, Tag, Shield, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/hooks/use-auth'
 
@@ -14,10 +14,18 @@ const navItems = [
   { label: 'Contact', href: '/contact', icon: Mail },
 ]
 
+import { useSubscription } from '@/hooks/use-subscription'
+import { usePaywall } from '@/hooks/use-paywall'
+
 export function Nav() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const { currentUser } = useAuth()
+  const { data: subData } = useSubscription()
+  const { openPaywall } = usePaywall()
+
+  const currentTier = subData?.tier ?? 'free'
+  const isPro = currentTier === 'premium'
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20)
@@ -97,11 +105,22 @@ export function Nav() {
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center gap-3">
               {currentUser ? (
-                <Link to="/dashboard">
-                  <Button className="bg-teal-500 hover:bg-teal-400 text-black font-semibold">
-                    Dashboard
-                  </Button>
-                </Link>
+                <div className="flex items-center gap-3">
+                  {!isPro && (
+                    <Button 
+                      onClick={() => openPaywall('nav_desktop')}
+                      className="bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-black font-bold border-0"
+                    >
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      Go Pro
+                    </Button>
+                  )}
+                  <Link to="/dashboard">
+                    <Button variant="outline" className="border-slate-700 text-slate-300 hover:bg-slate-800">
+                      Dashboard
+                    </Button>
+                  </Link>
+                </div>
               ) : (
                 <>
                   <Link to="/sign-in">
@@ -178,14 +197,28 @@ export function Nav() {
 
                 <div className="pt-4 border-t border-slate-800 space-y-3">
                   {currentUser ? (
-                    <Link
-                      to="/dashboard"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      <Button className="w-full bg-teal-500 hover:bg-teal-400 text-black font-semibold">
-                        Dashboard
-                      </Button>
-                    </Link>
+                    <>
+                      {!isPro && (
+                        <Button
+                          onClick={() => {
+                            setIsMobileMenuOpen(false)
+                            openPaywall('nav_mobile')
+                          }}
+                          className="w-full bg-gradient-to-r from-teal-400 to-cyan-500 text-black font-bold h-12"
+                        >
+                          <Sparkles className="w-4 h-4 mr-2" />
+                          Upgrade to Pro
+                        </Button>
+                      )}
+                      <Link
+                        to="/dashboard"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        <Button variant="outline" className="w-full border-slate-700 text-white h-12">
+                          Dashboard
+                        </Button>
+                      </Link>
+                    </>
                   ) : (
                     <>
                       <Link
