@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react'
 import { Link } from '@tanstack/react-router'
 import { motion, AnimatePresence } from 'motion/react'
-import { Menu, X, Bell, HelpCircle, Info, Mail, Tag } from 'lucide-react'
+import { Menu, X, Bell, HelpCircle, Info, Mail, Tag, Shield } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/hooks/use-auth'
 
 const navItems = [
   { label: 'Signals', href: '/dashboard', icon: Bell },
+  { label: 'Token X-Ray', href: '/xray', icon: Shield },
   { label: 'Pricing', href: '/#pricing', icon: Tag, anchor: true },
   { label: 'About', href: '/about', icon: Info },
   { label: 'FAQ', href: '/faq', icon: HelpCircle },
